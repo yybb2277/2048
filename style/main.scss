@@ -9,15 +9,16 @@ $tile-border-radius: 3px;
 
 $mobile-threshold: $field-width + 20px;
 
-$text-color: #776E65;
-$bright-text-color: #f9f6f2;
+$text-color: #dce8f7;
+$text-dark-color: #16324f;
+$bright-text-color: #ffffff;
 
-$tile-color: #eee4da;
-$tile-gold-color: #edc22e;
-$tile-gold-glow-color: lighten($tile-gold-color, 15%);
+$tile-color: #d9e8f7;
+$tile-gold-color: #12305e;
+$tile-gold-glow-color: #5ba6ff;
 
 $game-container-margin-top: 40px;
-$game-container-background: #bbada0;
+$game-container-background: #16324f;
 
 $transition-speed: 100ms;
 
@@ -25,9 +26,9 @@ html, body {
   margin: 0;
   padding: 0;
 
-  background: #faf8ef;
+  background: #0b1b33;
   color: $text-color;
-  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Clear Sans", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 18px;
 }
 
@@ -95,11 +96,11 @@ h1.title {
   .score-addition {
     position: absolute;
     right: 30px;
-    color: red;
+    color: #7fb0e8;
     font-size: $height;
     line-height: $height;
     font-weight: bold;
-    color: rgba($text-color, .9);
+    color: rgba(127, 176, 232, .95);
     z-index: 100;
     @include animation(move-up 600ms ease-in);
     @include animation-fill-mode(both);
@@ -107,11 +108,11 @@ h1.title {
 }
 
 .score-container:after {
-  content: "Score";
+  content: "分数";
 }
 
 .best-container:after {
-  content: "Best";
+  content: "最高分";
 }
 
 p {
@@ -201,7 +202,7 @@ hr {
       right: 0;
       bottom: 0;
       left: 0;
-      background: rgba($tile-color, .5);
+      background: rgba(10, 27, 51, .82);
       z-index: 100;
 
       text-align: center;
@@ -235,7 +236,7 @@ hr {
       @include animation-fill-mode(both);
 
       &.game-won {
-        background: rgba($tile-gold-color, .5);
+        background: rgba(47, 111, 176, .6);
         color: $bright-text-color;
 
 	a.keep-playing-button {
@@ -276,7 +277,7 @@ hr {
 
     border-radius: $tile-border-radius;
 
-    background: rgba($tile-color, .35);
+    background: rgba(143, 176, 209, .18);
 
     &:last-child {
       margin-right: 0;
@@ -318,6 +319,7 @@ hr {
     border-radius: $tile-border-radius;
 
     background: $tile-color;
+    color: $text-dark-color;
     text-align: center;
     font-weight: bold;
     z-index: 10;
@@ -338,10 +340,10 @@ hr {
   // Colors for all 11 states, false = no special color
   $special-colors: false false, // 2
                    false false, // 4
-                   #f78e48 true, // 8
-                   #fc5e2e true, // 16
-                   #ff3333 true, // 32
-                   #ff0000 true, // 64
+                   #8fb8e6 false, // 8
+                   #5b8fc9 true, // 16
+                   #4479b5 true, // 32
+                   #32629f true, // 64
                    false true, // 128
                    false true, // 256
                    false true, // 512
@@ -404,7 +406,7 @@ hr {
   // Super tiles (above 2048)
   &.tile-super .tile-inner {
     color: $bright-text-color;
-    background: mix(#333, $tile-gold-color, 95%);
+    background: mix(#0d2344, $tile-gold-color, 95%);
 
     font-size: 30px;
 
